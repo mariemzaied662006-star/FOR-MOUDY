@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FOR MOUDY ❤️</title>
+
+  <!-- Pre-warm DNS & TLS connection to Spotify for instant Universal Link handoff -->
+  <link rel="preconnect" href="https://open.spotify.com" />
+  <link rel="dns-prefetch" href="https://open.spotify.com" />
+
+  <style>
+    /* Reset & Instant-Load Mobile-First Setup */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      color: #fff1f2;
+      background: linear-gradient(155deg, #11070f 0%, #2b0c1b 52%, #130812 100%);
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* Non-Blocking Ambient Layers */
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(17, 7, 15, 0.22) 0%, rgba(10, 4, 12, 0.88) 100%);
+    }
+
+    .glow-orb {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-orb-top {
+      top: -60px;
+      left: -60px;
+      width: 240px;
+      height: 240px;
+      background: rgba(225, 29, 72, 0.25);
+      filter: blur(80px);
+    }
+
+    .glow-orb-bottom {
+      bottom: -60px;
+      right: -60px;
+      width: 260px;
+      height: 260px;
+      background: rgba(244, 114, 182, 0.16);
+      filter: blur(90px);
+    }
+
+    /* Subtle Floating Heart Accents */
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      color: rgba(251, 113, 133, 0.22);
+      font-size: 16px;
+      animation: floatUp 7s ease-in-out infinite;
+    }
+
+    .fh-1 { top: 14%; left: 12%; animation-delay: 0s; font-size: 14px; }
+    .fh-2 { top: 20%; right: 14%; animation-delay: 2.2s; font-size: 18px; }
+    .fh-3 { bottom: 16%; left: 16%; animation-delay: 4s; font-size: 15px; }
+    .fh-4 { bottom: 14%; right: 12%; animation-delay: 1.5s; font-size: 13px; }
+
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.2; }
+      50% { transform: translateY(-10px) scale(1.08); opacity: 0.36; }
+    }
+
+    /* Centered Frosted-Glass Card */
+    .glass-card {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 28px;
+      padding: 32px 24px 26px;
+      background: rgba(26, 10, 21, 0.58);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(251, 207, 232, 0.26);
+      box-shadow:
+        0 24px 48px -12px rgba(0, 0, 0, 0.74),
+        0 0 38px rgba(225, 29, 72, 0.22),
+        inset 0 1px 0 rgba(255, 241, 242, 0.22);
+    }
+
+    /* Header Section */
+    .card-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .heart-emblem {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.32), rgba(190, 18, 60, 0.14));
+      border: 1px solid rgba(253, 164, 175, 0.35);
+      box-shadow: 0 0 24px rgba(225, 29, 72, 0.35);
+    }
+
+    .heart-emblem svg {
+      width: 26px;
+      height: 26px;
+      fill: #fb7185;
+    }
+
+    .main-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      color: #fff1f2;
+      text-shadow: 0 0 20px rgba(251, 113, 133, 0.5);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: rgba(254, 205, 211, 0.85);
+    }
+
+    /* Vertically Stacked Touch Buttons */
+    .buttons-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .btn-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 18px;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-link:active {
+      transform: scale(0.97);
+    }
+
+    .btn-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .btn-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-text-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .btn-label {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .btn-subtext {
+      font-size: 12.5px;
+      font-weight: 500;
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .btn-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* 1. Primary Anniversary Button (Rose-Gold / Crimson Gradient) */
+    .btn-anniversary {
+      color: #ffffff;
+      background: linear-gradient(135deg, #e11d48 0%, #be123c 60%, #9f1239 100%);
+      border: 1px solid rgba(254, 205, 211, 0.35);
+      box-shadow:
+        0 12px 26px -6px rgba(225, 29, 72, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-anniversary .btn-icon-box {
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 20px;
+    }
+
+    .btn-anniversary .btn-subtext {
+      color: rgba(255, 228, 230, 0.9);
+    }
+
+    .btn-anniversary .btn-arrow {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    /* 2. Sleek Spotify-Green Accented Glass Button */
+    .btn-spotify {
+      color: #ecfdf5;
+      background: linear-gradient(135deg, rgba(29, 185, 84, 0.24) 0%, rgba(16, 110, 50, 0.34) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(29, 185, 84, 0.65);
+      box-shadow:
+        0 12px 26px -6px rgba(29, 185, 84, 0.32),
+        inset 0 1px 0 rgba(167, 243, 208, 0.25);
+    }
+
+    .btn-spotify .btn-icon-box {
+      background: #1DB954;
+      box-shadow: 0 4px 12px rgba(29, 185, 84, 0.4);
+    }
+
+    .btn-spotify .btn-icon-box svg {
+      width: 23px;
+      height: 23px;
+      fill: #06180d;
+    }
+
+    .btn-spotify .btn-subtext {
+      color: #a7f3d0;
+    }
+
+    .btn-spotify .btn-arrow {
+      background: rgba(29, 185, 84, 0.25);
+      color: #6ee7b7;
+    }
+
+    /* Footer */
+    .card-footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(254, 205, 211, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Optional Semi-Transparent Full-Screen Couple Background Image -->
+  <img
+    src="photo.jpg"
+    alt=""
+    onerror="this.style.display='none'"
+    style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.22;pointer-events:none;z-index:0;"
+  />
+
+  <!-- Non-blocking ambient layers & subtle heart accents -->
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <div class="glow-orb glow-orb-top" aria-hidden="true"></div>
+  <div class="glow-orb glow-orb-bottom" aria-hidden="true"></div>
+  <span class="floating-heart fh-1" aria-hidden="true">♥</span>
+  <span class="floating-heart fh-2" aria-hidden="true">♥</span>
+  <span class="floating-heart fh-3" aria-hidden="true">♥</span>
+  <span class="floating-heart fh-4" aria-hidden="true">♥</span>
+
+  <!-- Centered Frosted Glassmorphism Card -->
+  <main class="glass-card">
+    <header class="card-header">
+      <div class="heart-emblem" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <h1 class="main-title">FOR MOUDY ❤️</h1>
+      <p class="subtitle">Tap below to open our memories &amp; our song</p>
+    </header>
+
+    <div class="buttons-stack">
+      <!-- 1. Primary Anniversary Button -->
+      <a
+        href="https://mariemzaied662006-star.github.io/OPEN-MOUDY/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-link btn-anniversary"
+      >
+        <div class="btn-left">
+          <div class="btn-icon-box" aria-hidden="true">💌</div>
+          <div class="btn-text-group">
+            <span class="btn-label">Open Our Anniversary ❤️</span>
+            <span class="btn-subtext">Our special page</span>
+          </div>
+        </div>
+        <div class="btn-arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </div>
+      </a>
+
+      <!-- 2. Direct Spotify Universal Link with Instant Feedback -->
+      <a
+        id="spotifyLink"
+        href="https://open.spotify.com/track/345lSp1DYHYk3owbmodz3c"
+        class="btn-link btn-spotify"
+      >
+        <div class="btn-left">
+          <div class="btn-icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+            </svg>
+          </div>
+          <div class="btn-text-group">
+            <span id="spotifyLabel" class="btn-label">Open on Spotify 🎵</span>
+            <span class="btn-subtext">معايا - بهاء سلطان</span>
+          </div>
+        </div>
+        <div class="btn-arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </div>
+      </a>
+    </div>
+
+    <footer class="card-footer">
+      Forever &amp; Always
+    </footer>
+  </main>
+
+  <script>
+    // Non-blocking tap feedback while iOS immediately triggers the Spotify Universal Link
+    (function () {
+      var spotifyLink = document.getElementById("spotifyLink");
+      var spotifyLabel = document.getElementById("spotifyLabel");
+      var resetTimer = null;
+
+      if (spotifyLink && spotifyLabel) {
+        spotifyLink.addEventListener("click", function () {
+          spotifyLabel.textContent = "Opening Spotify... 🎵";
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            spotifyLabel.textContent = "Open on Spotify 🎵";
+          }, 3000);
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
